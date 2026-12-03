@@ -1,0 +1,5 @@
+onnx_model,accuracy_pct,size_mb,latency_bs1_mean_ms,throughput_img_per_s,threads
+resnet18_fp32.onnx,91.71,44.686,1.12,1131.6,4
+resnet18_ptq_int8.onnx,91.68,11.29,0.329,4048.2,4
+resnet18_structured.onnx,91.78,22.711,0.504,2170.4,4
+resnet18_unstructured.onnx,91.84,44.686,1.142,1136.1,4

@@ -1,0 +1,4 @@
+model,accuracy_pct,size_mb,latency_bs1_mean_ms,latency_bs1_p50_ms,latency_bs1_p95_ms,throughput_img_per_s,total_inference_s,threads,accuracy_drop_vs_fp32,size_reduction_x,speedup_bs1_x,speedup_throughput_x
+fp32,91.71,44.775,4.864,4.864,4.888,613.5,16.3,4,0.0,1.0,1.0,1.0
+ptq,91.56,11.437,0.414,0.414,0.419,3304.5,3.03,4,0.15,3.91,11.75,5.39
+qat,91.75,11.437,0.413,0.412,0.419,3301.3,3.03,4,-0.04,3.91,11.78,5.38

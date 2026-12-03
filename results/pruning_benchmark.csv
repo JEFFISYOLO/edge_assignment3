@@ -1,0 +1,4 @@
+model,accuracy_pct,size_mb,latency_bs1_mean_ms,latency_bs1_p50_ms,latency_bs1_p95_ms,throughput_img_per_s,total_inference_s,threads,params_M,nonzero_params_M,weight_sparsity_pct,dense_MACs_M,gzip_size_mb,accuracy_drop_vs_fp32,size_reduction_x,speedup_bs1_x,speedup_throughput_x
+fp32,91.71,44.775,5.041,4.889,5.664,655.2,15.26,4,11.174,11.174,0.0,555.4,41.463,0.0,1.0,1.0,1.0
+unstructured,91.84,44.778,4.919,4.915,4.945,649.5,15.4,4,11.174,2.242,80.0,555.4,11.743,-0.13,1.0,1.02,0.99
+structured,91.78,22.791,2.719,2.719,2.729,907.7,11.02,4,5.679,5.679,0.0,281.7,21.1,-0.07,1.96,1.85,1.39

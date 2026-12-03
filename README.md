@@ -54,3 +54,6 @@ python onnx_inference.py --image cat.png                # ONNX Runtime, CPU
 * **Structured**: per-block L1 filter ranking on `conv1`; removes `conv1` filters + `bn1` channels + `conv2` input channels and **rebuilds a smaller `ResNet18`** (checkpoint stores `mid_channels`). Residual-stream widths are kept so the skip additions stay valid. `check_equivalence` proves the rebuilt network equals the zero-masked original.
 * **ONNX**: FP32 + both pruned models exported directly; INT8 ONNX via ONNX Runtime static quantization of the FP32 graph; QAT exported as a QDQ (fake-quant) graph (best effort, wrapped in try/except).
 * Seeds are fixed (`--seed`), but GPU training is not bit-wise deterministic.
+
+## 7. Results (shortened run actually executed)
+FP32 91.71 % | PTQ-INT8 91.56 % (3.9x smaller, 11.7x faster bs1) | QAT-INT8 91.75 % | Unstructured 80 % sparsity 91.84 % | Structured (half channels) 91.78 %, 1.96x smaller, 1.85x faster. Details in `REPORT.md` and `results/`. `fast.sh` is the shortened pipeline; `conv.py` converts the Hugging Face CIFAR-10 parquet into torchvision's folder layout when the official mirror is slow (`common.py` skips the md5 check for it).
